@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minoan Labrys Info-Point</title>
+    <style>
+        /* Μινωική Παλέτα Χρωμάτων */
+        :root {
+            --terracotta: #A04035; /* Κεραμιδί */
+            --aegean-blue: #1F4E79; /* Κυανό */
+            --ochre: #D4AF37; /* Χρυσή Ώχρα */
+            --black: #1A1A1A; /* Μαύρο των τοιχογραφιών */
+            --cream: #FDF5E6; /* Φόντο περγαμηνής */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cream);
+            color: var(--black);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: #fff;
+            border: 8px solid var(--terracotta);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Επιλογέας Γλώσσας */
+        .language-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--ochre);
+        }
+
+        .flag {
+            font-size: 30px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            filter: grayscale(40%);
+        }
+
+        .flag:hover, .flag.active {
+            transform: scale(1.3);
+            filter: grayscale(0%);
+        }
+
+        /* Κεφαλίδα */
+        h1 {
+            color: var(--terracotta);
+            font-variant: small-caps;
+            margin-bottom: 10px;
+            border-bottom: 4px double var(--ochre);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Μενού Κουμπιών */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: var(--aegean-blue);
+            color: white;
+            border: 2px solid var(--ochre);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        /* Περιοχή Πληροφοριών */
+        #info-display {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--cream);
+            border-left: 5px solid var(--ochre);
+            min-height: 120px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .motto {
+            font-style: italic;
+            color: var(--aegean-blue);
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="language-switcher">
+        <span class="flag active" onclick="setLanguage('gr')" title="Ελληνικά">🇬🇷</span>
+        <span class="flag" onclick="setLanguage('en')" title="English">🇬🇧</span>
+        <span class="flag" onclick="setLanguage('fr')" title="Français">🇫🇷</span>
+        <span class="flag" onclick="setLanguage('de')" title="Deutsch">🇩🇪</span>
+        <span class="flag" onclick="setLanguage('it')" title="Italiano">🇮🇹</span>
+    </div>
+
+    <h1 id="main-title">Ο Διπλός Πέλεκυς</h1>
+
+    <div class="menu-grid">
+        <button onclick="showInfo('history')" id="btn-history">Ιστορία</button>
+        <button onclick="showInfo('symbol')" id="btn-symbol">Συμβολισμός</button>
+        <button onclick="showInfo('etym')" id="btn-etym">Λαβύρινθος</button>
+        <button onclick="showInfo('finds')" id="btn-finds">Ευρήματα</button>
+    </div>
+
+    <div id="info-display">
+        Επιλέξτε μια κατηγορία για να μάθετε περισσότερα για το ιερό σύμβολο της Μινωικής Κρήτης.
+    </div>
+
+    <p class="motto">© Minoan Heritage Info-Point 2026 - marcon</p>
+</div>
+
+<script>
+    // Δεδομένα σε 5 γλώσσες
+    const data = {
+        gr: {
+            title: "Ο Διπλός Πέλεκυς",
+            welcome: "Επιλέξτε μια κατηγορία για να μάθετε περισσότερα για το ιερό σύμβολο της Μινωικής Κρήτης.",
+            btns: ["Ιστορία", "Συμβολισμός", "Λαβύρινθος", "Ευρήματα"],
+            history: "Ο Διπλός Πέλεκυς (Λάβρυς) χρονολογείται από τη Μεσομινωική περίοδο. Δεν ήταν όπλο, αλλά το ιερότερο θρησκευτικό εργαλείο των Μινωιτών.",
+            symbol: "Συμβολίζει τη θηλυκή δύναμη, τις φάσεις της σελήνης και την ισορροπία. Συνδέεται άρρηκτα με τη Μεγάλη Μητέρα Θεά.",
+            etym: "Η λέξη «Λαβύρινθος» σημαίνει κυριολεκτικά «Οίκος του Διπλού Πελέκεως». Το ανάκτορο της Κνωσού ήταν ο πραγματικός Λαβύρινθος.",
+            finds: "Στο σπήλαιο Αρκαλοχωρίου βρέθηκαν οι περίφημοι χρυσοί πέλεκεις, αναθήματα των πιστών με ιερές επιγραφές."
+        },
+        en: {
+            title: "The Double Axe",
+            welcome: "Select a category to learn more about the sacred symbol of Minoan Crete.",
+            btns: ["History", "Symbolism", "Labyrinth", "Artifacts"],
+            history: "The Double Axe (Labrys) dates back to the Middle Minoan period. It was not a weapon, but the most sacred religious tool.",
+            symbol: "It symbolizes female power, the moon phases, and balance. It is deeply connected to the Great Mother Goddess.",
+            etym: "The word 'Labyrinth' literally means 'House of the Double Axe'. The Palace of Knossos was the original Labyrinth.",
+            finds: "In the Arkalochori cave, famous gold axes were found, offerings from the faithful with sacred inscriptions."
+        },
+        fr: {
+            title: "La Double Hache",
+            welcome: "Choisissez une catégorie pour en savoir plus sur le symbole sacré de la Crète minoenne.",
+            btns: ["Histoire", "Symbolisme", "Labyrinthe", "Artefacts"],
+            history: "La Double Hache (Labrys) remonte à la période minoenne moyenne. Ce n'était pas une arme, mais l'outil religieux le plus sacré.",
+            symbol: "Elle symbolise le pouvoir féminin, les phases de la lune et l'équilibre. Elle est liée à la Grande Déesse Mère.",
+            etym: "Le mot 'Labyrinthe' signifie littéralement 'Maison de la Double Hache'. Le palais de Knossos était le vrai Labyrinthe.",
+            finds: "Dans la grotte d'Arkalochori, de célèbres haches d'or ont été trouvées, des offrandes avec des inscriptions sacrées."
+        },
+        de: {
+            title: "Die Doppelaxt",
+            welcome: "Wählen Sie eine Kategorie, um mehr über das heilige Symbol des minoischen Kreta zu erfahren.",
+            btns: ["Geschichte", "Symbolik", "Labyrinth", "Funde"],
+            history: "Die Doppelaxt (Labrys) stammt aus der mittelminoischen Zeit. Sie war keine Waffe, sondern das heiligste religiöse Instrument.",
+            symbol: "Sie symbolisiert weibliche Macht, die Mondphasen und das Gleichgewicht. Sie ist eng mit der Großen Muttergöttin verbunden.",
+            etym: "Das Wort 'Labyrinth' bedeutet wörtlich 'Haus der Doppelaxt'. Der Palast von Knossos war das ursprüngliche Labyrinth.",
+            finds: "In der Arkalochori-Höhle wurden berühmte Goldäxte gefunden, Votivgaben der Gläubigen mit heiligen Inschriften."
+        },
+        it: {
+            title: "L'Ascia Bipenne",
+            welcome: "Seleziona una categoria per saperne di più sul simbolo sacro della Creta minoica.",
+            btns: ["Storia", "Simbolismo", "Labirinto", "Reperti"],
+            history: "L'Ascia Bipenne (Labrys) risale al periodo medio-minoico. Non era un'arma, ma il più sacro strumento religioso.",
+            symbol: "Simboleggia il potere femminile, le fasi lunari e l'equilibrio. È strettamente legata alla Grande Dea Madre.",
+            etym: "La parola 'Labirinto' significa letteralmente 'Casa dell'Ascia Bipenne'. Il palazzo di Cnosso era il vero Labirinto.",
+            finds: "Nella grotta di Arkalochori sono state trovate famose asce d'oro, offerte dei fedeli con iscrizioni sacre."
+        }
+    };
+
+    let currentLang = 'gr';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        
+        // Update active flag
+        document.querySelectorAll('.flag').forEach(f => f.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Update UI Text
+        document.getElementById('main-title').innerText = data[lang].title;
+        document.getElementById('info-display').innerText = data[lang].welcome;
+        document.getElementById('btn-history').innerText = data[lang].btns[0];
+        document.getElementById('btn-symbol').innerText = data[lang].btns[1];
+        document.getElementById('btn-etym').innerText = data[lang].btns[2];
+        document.getElementById('btn-finds').innerText = data[lang].btns[3];
+    }
+
+    function showInfo(category) {
+        const display = document.getElementById('info-display');
+        display.style.animation = 'none';
+        display.offsetHeight; // trigger reflow
+        display.style.animation = 'fadeIn 0.5s';
+        display.innerText = data[currentLang][category];
+    }
+</script>
+
+</body>
+</html>
